@@ -38,7 +38,7 @@ function App() {
 
   return (
     <Router>
-      <div className="h-screen w-full flex flex-col items-center relative overflow-hidden bg-[#020617] bg-mesh">
+      <div className="min-h-[100dvh] w-full flex flex-col items-center relative overflow-x-hidden bg-[#020617] bg-mesh">
         {/* Background Music */}
         <audio
           src="/audio/bgm.mp3"
@@ -52,7 +52,7 @@ function App() {
         <div className="absolute top-4 right-4 md:top-6 md:right-6 z-50 flex items-center gap-2">
           <button 
             onClick={toggleFullscreen}
-            className="p-3 glass-card rounded-full hover:scale-110 active:scale-95 transition-all shadow-lg hidden md:block"
+            className="p-3 glass-card rounded-full hover:scale-110 active:scale-95 transition-all shadow-lg"
             title="Pantalla Completa"
           >
             {isFullscreen ? <Minimize size={20} className="text-slate-400" /> : <Maximize size={20} className="text-slate-400 hover:text-white" />}
@@ -67,11 +67,11 @@ function App() {
         </div>
 
         {/* Main Header Logo */}
-        <div className="w-full flex justify-center py-4 md:py-8 shrink-0">
+        <div className="w-full flex justify-center py-3 md:py-8 shrink-0">
           <img
             src="/logos/Logotipo INHAUS.png"
             alt="INHAUS Logo"
-            className="h-12 md:h-20 w-auto object-contain drop-shadow-2xl"
+            className="h-8 md:h-20 w-auto object-contain drop-shadow-2xl"
           />
         </div>
 
@@ -87,27 +87,27 @@ function App() {
         </div>
 
         {/* Footer */}
-        <footer className="w-full bg-slate-950/40 backdrop-blur-md border-t border-white/5 py-4 px-6 md:px-12 shrink-0">
-          <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
-            <div className="flex items-center gap-6">
+        <footer className="w-full bg-slate-950/40 backdrop-blur-md border-t border-white/5 py-3 md:py-4 px-4 md:px-12 shrink-0">
+          <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-3 md:gap-4">
+            <div className="flex items-center gap-4 md:gap-6">
               <img
                 src="/logos/Logotipo INHAUS.png"
                 alt="INHAUS"
-                className="h-6 md:h-8 w-auto grayscale opacity-50 hover:grayscale-0 hover:opacity-100 transition-all"
+                className="h-4 md:h-8 w-auto grayscale opacity-50 hover:grayscale-0 hover:opacity-100 transition-all"
               />
               <div className="h-4 w-[1px] bg-white/10 hidden md:block" />
               <img
                 src="/logos/Aumenta Logo.webp"
                 alt="Aumenta"
-                className="h-6 md:h-8 w-auto grayscale opacity-50 hover:grayscale-0 hover:opacity-100 transition-all"
+                className="h-4 md:h-8 w-auto grayscale opacity-50 hover:grayscale-0 hover:opacity-100 transition-all"
               />
             </div>
 
-            <div className="text-center md:text-right space-y-1">
-              <p className="text-[10px] md:text-xs font-black text-emerald-400 uppercase tracking-widest">
+            <div className="text-center md:text-right space-y-0.5">
+              <p className="text-[9px] md:text-xs font-black text-emerald-400 uppercase tracking-widest">
                 Speed Dating de Talento
               </p>
-              <p className="text-[9px] md:text-[10px] text-slate-500 font-medium max-w-md ml-auto uppercase tracking-wider leading-relaxed">
+              <p className="text-[8px] md:text-[10px] text-slate-500 font-medium max-w-md ml-auto uppercase tracking-wider leading-relaxed hidden md:block">
                 Experiencias diseñadas para convertir presencia en conexión real.
               </p>
             </div>

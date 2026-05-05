@@ -49,21 +49,21 @@ export default function Leaderboard() {
   };
 
   return (
-    <div className="flex-1 flex flex-col items-center py-12 px-6 w-full max-w-5xl mx-auto space-y-12">
-      <div className="w-full flex flex-col md:flex-row justify-between items-end gap-8">
-        <div className="space-y-4 text-center md:text-left">
+    <div className="flex-1 flex flex-col items-center py-6 md:py-12 px-4 md:px-6 w-full max-w-5xl mx-auto space-y-6 md:space-y-12">
+      <div className="w-full flex flex-col md:flex-row justify-between items-center md:items-end gap-6 md:gap-8">
+        <div className="space-y-3 text-center md:text-left">
            <button 
             onClick={() => navigate('/')}
             className="flex items-center gap-2 text-slate-400 hover:text-emerald-400 font-bold transition-colors group mb-2 mx-auto md:mx-0"
           >
             <ArrowLeft size={18} className="group-hover:-translate-x-1 transition-transform" /> VOLVER
           </button>
-          <h1 className="text-5xl md:text-7xl font-black text-white leading-none">
+          <h1 className="text-4xl md:text-7xl font-black text-white leading-none">
             RANKING <span className="text-gradient">GLOBAL</span>
           </h1>
-          <div className="flex items-center gap-3 justify-center md:justify-start">
-            <p className="text-xl text-slate-400 font-medium">Los mejores 10 puntajes de toda la plataforma.</p>
-            <div className="flex items-center gap-1.5 px-2 py-1 bg-rose-500/10 border border-rose-500/20 rounded-md text-rose-400 text-[10px] font-black uppercase tracking-widest">
+          <div className="flex flex-col md:flex-row items-center gap-3 justify-center md:justify-start">
+            <p className="text-base md:text-xl text-slate-400 font-medium">Top 10 puntajes del evento.</p>
+            <div className="flex items-center gap-1.5 px-2 py-1 bg-rose-500/10 border border-rose-500/20 rounded-md text-rose-400 text-[10px] font-black uppercase tracking-widest w-fit">
               <Radio size={12} className="animate-pulse" />
               En Vivo
             </div>
@@ -71,12 +71,12 @@ export default function Leaderboard() {
         </div>
 
         <div className="flex items-center gap-6">
-          <div className="text-right hidden md:block">
-            <p className="text-xs font-black text-slate-500 uppercase tracking-widest">Total Jugadores</p>
-            <p className="text-2xl font-black text-white">2.4k+</p>
+          <div className="text-right">
+            <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest">Jugadores</p>
+            <p className="text-xl md:text-2xl font-black text-white">Activos</p>
           </div>
-          <div className="w-16 h-16 glass-card rounded-2xl flex items-center justify-center text-emerald-400">
-             <Users size={32} />
+          <div className="w-12 h-12 md:w-16 md:h-16 glass-card rounded-xl md:rounded-2xl flex items-center justify-center text-emerald-400">
+             <Users size={24} />
           </div>
         </div>
       </div>
@@ -100,11 +100,11 @@ export default function Leaderboard() {
         ) : (
           <div className="flex flex-col">
             {/* Header */}
-            <div className="grid grid-cols-12 gap-4 p-8 bg-slate-900/50 border-b border-slate-800 text-slate-500 font-black text-xs uppercase tracking-[0.3em]">
+            <div className="grid grid-cols-12 gap-2 md:gap-4 p-4 md:p-8 bg-slate-900/50 border-b border-slate-800 text-slate-500 font-black text-[10px] md:text-xs uppercase tracking-[0.3em]">
               <div className="col-span-2 text-center">Pos</div>
               <div className="col-span-6 md:col-span-5">Jugador</div>
               <div className="hidden md:col-span-3 md:block">Categoría</div>
-              <div className="col-span-4 md:col-span-2 text-right">Puntaje</div>
+              <div className="col-span-4 md:col-span-2 text-right">Pts</div>
             </div>
             
             {/* Rows */}
@@ -115,7 +115,7 @@ export default function Leaderboard() {
                   initial={{ opacity: 0, x: -10 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: idx * 0.05 }}
-                  className={`grid grid-cols-12 gap-4 p-6 md:p-8 items-center transition-all hover:bg-slate-800/30 group ${
+                  className={`grid grid-cols-12 gap-2 md:gap-4 p-4 md:p-8 items-center transition-all hover:bg-slate-800/30 group ${
                     idx === 0 ? 'bg-emerald-500/5' : ''
                   }`}
                 >
@@ -144,7 +144,7 @@ export default function Leaderboard() {
                   </div>
                   <div className="col-span-4 md:col-span-2 text-right">
                     <div className="flex flex-col items-end">
-                       <span className={`text-2xl md:text-3xl font-black tabular-nums ${idx === 0 ? 'text-emerald-400' : 'text-white'}`}>
+                       <span className={`text-xl md:text-3xl font-black tabular-nums ${idx === 0 ? 'text-emerald-400' : 'text-white'}`}>
                         {score.score.toLocaleString()}
                       </span>
                       {idx < 3 && (
@@ -170,10 +170,6 @@ export default function Leaderboard() {
           NUEVA PARTIDA
         </button>
       </div>
-
-      <p className="text-slate-600 font-bold text-xs uppercase tracking-[0.4em] text-center pt-8">
-        NHaus Trivia System v2.0 • Data Secured by Supabase
-      </p>
     </div>
   );
 }

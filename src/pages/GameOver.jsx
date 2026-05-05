@@ -66,11 +66,11 @@ export default function GameOver() {
   }, [playerName, score, category, navigate]);
 
   return (
-    <div className="flex-1 flex flex-col items-center justify-center py-12 px-6 w-full max-w-4xl mx-auto">
+    <div className="flex-1 flex flex-col items-center justify-center py-4 md:py-12 px-4 md:px-6 w-full max-w-4xl mx-auto">
       <motion.div 
         initial={{ opacity: 0, scale: 0.9, y: 20 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
-        className="w-full glass-card p-10 md:p-20 rounded-[4rem] text-center space-y-12 relative overflow-hidden"
+        className="w-full glass-card p-6 md:p-20 rounded-[2.5rem] md:rounded-[4rem] text-center space-y-8 md:space-y-12 relative overflow-hidden"
       >
         {/* Background glow */}
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-96 bg-emerald-500/10 blur-[120px] pointer-events-none" />
@@ -88,7 +88,7 @@ export default function GameOver() {
             <Trophy size={48} className="text-white" />
           </motion.div>
 
-          <h1 className="text-6xl md:text-8xl font-black text-white leading-none">
+          <h1 className="text-4xl md:text-8xl font-black text-white leading-none">
             ¡DESAFÍO <span className="text-gradient">COMPLETO!</span>
           </h1>
           
@@ -112,9 +112,9 @@ export default function GameOver() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <div className="glass-card p-8 rounded-3xl bg-slate-950/40 border-emerald-500/20">
-            <p className="text-xs font-black text-slate-500 uppercase tracking-[0.3em] mb-2">Puntuación Total</p>
-            <p className="text-6xl md:text-7xl font-black text-white tabular-nums drop-shadow-[0_0_30px_rgba(16,185,129,0.2)]">
+          <div className="glass-card p-4 md:p-8 rounded-3xl bg-slate-950/40 border-emerald-500/20">
+            <p className="text-[10px] md:text-xs font-black text-slate-500 uppercase tracking-[0.3em] mb-2">Puntuación Total</p>
+            <p className="text-5xl md:text-7xl font-black text-white tabular-nums drop-shadow-[0_0_30px_rgba(16,185,129,0.2)]">
               {score.toLocaleString()}
             </p>
           </div>
@@ -138,9 +138,9 @@ export default function GameOver() {
         <div className="flex flex-col md:flex-row gap-6 pt-8">
           <button
             onClick={() => navigate('/leaderboard')}
-            className="btn-premium flex-1 flex items-center justify-center gap-3 bg-gradient-to-r from-blue-500 to-indigo-500 text-white"
+            className="btn-premium flex-1 flex items-center justify-center gap-3 bg-gradient-to-r from-blue-500 to-indigo-500 text-white text-sm md:text-xl py-3 md:py-4"
           >
-            <BarChart3 /> VER RANKING GLOBAL
+            <BarChart3 size={20} /> VER RANKING GLOBAL
           </button>
           
           <button
